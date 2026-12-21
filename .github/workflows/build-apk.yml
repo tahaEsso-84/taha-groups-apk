@@ -21,18 +21,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: '20.0'
-          accept-android-sdk-licenses: true
-
-      - name: Accept any remaining SDK licenses
-        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Scaffold minimal WebView project
         run: |
           mkdir -p app/src/main/assets app/src/main/res/values app/src/main/java/com/taha/groups
@@ -121,8 +109,15 @@ jobs:
           }
           EOF
 
-      - name: Build Debug APK
+      - name: Accept SDK licenses & Build APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          cat << 'EOF' > local.properties
+          sdk.dir=/usr/local/lib/android/sdk
+          EOF
           gradle wrapper --gradle-version 8.7 --no-daemon || true
           if [ -x ./gradlew ]; then
             ./gradlew assembleDebug --no-daemon
