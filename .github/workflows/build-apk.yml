@@ -26,7 +26,27 @@ jobs:
           mkdir -p app/src/main/assets app/src/main/res/values app/src/main/java/com/taha/groups
           cp index.html app/src/main/assets/index.html
 
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m
+          android.useAndroidX=true
+          android.nonTransitiveRClass=false
+          EOF
+
           cat << 'EOF' > settings.gradle
+          pluginManagement {
+            repositories {
+              google()
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
           rootProject.name = "TahaGroups"
           include ':app'
           EOF
@@ -35,9 +55,6 @@ jobs:
           buildscript {
             repositories { google(); mavenCentral() }
             dependencies { classpath 'com.android.tools.build:gradle:8.5.2' }
-          }
-          allprojects {
-            repositories { google(); mavenCentral() }
           }
           EOF
 
@@ -114,15 +131,20 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
           cat << 'EOF' > local.properties
           sdk.dir=/usr/local/lib/android/sdk
           EOF
           gradle wrapper --gradle-version 8.7 --no-daemon || true
           if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --no-daemon
+            ./gradlew assembleDebug --no-daemon --stacktrace
           else
-            gradle assembleDebug --no-daemon
+            gradle assembleDebug --no-daemon --stacktrace
           fi
 
       - name: Upload APK
