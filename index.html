@@ -5,430 +5,562 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مجموعات طه السنوطي</title>
   <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="مجموعاتي" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f8fafc;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #0d9488;
+      --brand-dark: #0f766e;
+      --brand-light: #f0fdfa;
+      --brand-border: #99f6e4;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #059669;
+      --emerald-border: #a7f3d0;
+      --rose-bg: #fff1f2;
+      --rose-text: #e11d48;
+      --rose-border: #fecdd3;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    body { padding-bottom: 92px; }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--brand-dark);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 999px;
+
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .brand-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: #ccfbf1; }
+
+    .header-actions { display: flex; gap: 8px; }
+    .header-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 12px; border: 0;
+      background: rgba(255, 255, 255, 0.16); color: #fff;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .header-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
-    .fade-in {
-      animation: fadeIn 0.2s ease-out;
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (min-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .stat-label { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .stat-value { margin: 4px 0 0; font-size: 24px; font-weight: 800; color: var(--text-strong); }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .controls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .input, .select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+    .input:focus, .select:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+
+    .search-wrap { position: relative; }
+    .search-wrap .input { padding-right: 34px; padding-left: 30px; }
+    .search-icon { position: absolute; right: 10px; top: 10px; color: #94a3b8; pointer-events: none; }
+    .clear-btn {
+      position: absolute; left: 8px; top: 8px; border: 0; background: transparent;
+      color: #64748b; font-weight: 800; cursor: pointer;
+    }
+
+    .grades-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .grade-tab {
+      flex: 1; min-width: 115px; padding: 10px 12px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .grade-tab.active { background: var(--brand-dark); color: #fff; border-color: var(--brand-dark); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .section-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--text-strong); }
+
+    .groups-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .group-chip {
+      flex-shrink: 0; padding: 8px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      text-align: right; cursor: pointer; font-family: inherit;
+    }
+    .group-chip.active { background: var(--brand-light); border-color: var(--brand); color: var(--brand-dark); }
+    .group-chip-name { font-size: 13px; font-weight: 800; }
+    .group-chip-meta { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+    .btn {
+      border: 0; border-radius: 12px; padding: 9px 13px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-dark { background: var(--text-strong); color: #fff; }
+    .btn-light { background: var(--surface-soft); color: var(--text); }
+    .btn-emerald { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .btn-rose { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .btn-rose-solid { background: var(--rose-text); color: #fff; }
+
+    .group-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-border);
+    }
+    .toolbar-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9;
+    }
+    .filters-row { display: flex; gap: 6px; overflow-x: auto; }
+    .filter-btn {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--muted);
+      border-radius: 12px; padding: 6px 12px; font-family: inherit; font-size: 12px;
+      font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn.active { background: var(--text-strong); color: #fff; border-color: var(--text-strong); }
+
+    .students-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) {
+      .students-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .student-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .student-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .student-name { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-strong); }
+    .student-sub { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .actions-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .act-btn {
+      padding: 8px 6px; border-radius: 12px; font-family: inherit;
+      font-size: 12px; font-weight: 800; cursor: pointer; border: 1px solid transparent;
+    }
+    .act-present { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .act-present.active { background: #059669; color: #fff; border-color: #059669; }
+    .act-absent { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .act-absent.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .act-unpaid { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .act-paid { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .note-box {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 10px; padding: 6px 10px;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1; background: var(--surface);
+      border: 1px dashed var(--border-strong); border-radius: 18px;
+      padding: 32px 16px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 700;
+    }
+
+    .search-banner {
+      background: var(--brand-light); border: 1px solid var(--brand-border);
+      border-radius: 16px; padding: 10px 14px; display: flex;
+      align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--brand-dark);
+    }
+
+    .fab {
+      position: fixed; bottom: 20px; left: 20px; z-index: 25;
+      width: 56px; height: 56px; border-radius: 18px; border: 0;
+      background: var(--brand); color: #fff; font-size: 28px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.35); cursor: pointer;
+    }
+    @media (min-width: 640px) { .fab { display: none; } }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60;
+      background: var(--text-strong); color: #fff; padding: 12px 16px;
+      border-radius: 16px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.5); padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border-radius: 22px; padding: 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--text-strong); }
+    .modal-stack { display: flex; flex-direction: column; gap: 12px; }
+    .modal-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .modal-actions > * { flex: 1; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="text-slate-800 antialiased pb-24 sm:pb-12">
+<body>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-brand-700 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold leading-tight">مجموعات طه السنوطي</h1>
-          <p class="text-xs text-brand-100 leading-tight">الحضور والغياب والمصروفات الشهرية</p>
+          <h1 class="brand-title">مجموعات طه السنوطي</h1>
+          <p class="brand-sub">الحضور والغياب والمصروفات الشهرية</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="openBackupModal()" title="النسخ الاحتياطي والتصدير" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 transition flex items-center gap-1.5 text-xs font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span class="hidden sm:inline">البيانات</span>
-        </button>
-        <button onclick="openInstallModal()" title="تثبيت كتطبيق" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 transition flex items-center gap-1.5 text-xs font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          <span class="hidden sm:inline">تثبيت</span>
-        </button>
+      <div class="header-actions">
+        <button class="header-btn" onclick="openBackupModal()">البيانات</button>
+        <button class="header-btn" onclick="openInstallModal()">تثبيت</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
-
-    <!-- Quick Global Stats -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-      <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
         <div>
-          <p class="text-xs font-semibold text-slate-500">إجمالي الطلاب</p>
-          <p id="statTotalStudents" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</p>
+          <p class="stat-label">إجمالي الطلاب</p>
+          <p id="statTotalStudents" class="stat-value">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        </div>
+        <div class="stat-icon" style="background:#f1f5f9;color:#475569;">👥</div>
       </div>
-
-      <div class="bg-white rounded-2xl p-3.5 border border-emerald-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card" style="border-color:#a7f3d0;">
         <div>
-          <p class="text-xs font-semibold text-emerald-700">حاضرون (التاريخ)</p>
-          <p id="statPresentToday" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0</p>
+          <p class="stat-label" style="color:#047857;">حاضرون (التاريخ)</p>
+          <p id="statPresentToday" class="stat-value" style="color:#059669;">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        </div>
+        <div class="stat-icon" style="background:#ecfdf5;color:#059669;font-weight:800;">✓</div>
       </div>
-
-      <div class="bg-white rounded-2xl p-3.5 border border-rose-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card" style="border-color:#fecdd3;">
         <div>
-          <p class="text-xs font-semibold text-rose-700">غائبون (التاريخ)</p>
-          <p id="statAbsentToday" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</p>
+          <p class="stat-label" style="color:#be123c;">غائبون (التاريخ)</p>
+          <p id="statAbsentToday" class="stat-value" style="color:#e11d48;">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </div>
+        <div class="stat-icon" style="background:#fff1f2;color:#e11d48;font-weight:800;">✕</div>
       </div>
-
-      <div class="bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card" style="border-color:#fde68a;">
         <div>
-          <p class="text-xs font-semibold text-amber-700">لم يدفعوا (الشهر)</p>
-          <p id="statUnpaidMonth" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+          <p class="stat-label" style="color:#b45309;">لم يدفعوا (الشهر)</p>
+          <p id="statUnpaidMonth" class="stat-value" style="color:#d97706;">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
+        <div class="stat-icon" style="background:#fffbeb;color:#d97706;font-weight:800;">ج</div>
       </div>
     </section>
 
-    <!-- Date & Month Selectors + Global Search -->
-    <section class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <section class="card">
+      <div class="controls-grid">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الحضور والغياب</label>
-          <input type="date" id="attendanceDate" onchange="onDateOrMonthChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+          <label class="field-label">تاريخ الحضور والغياب</label>
+          <input type="date" id="attendanceDate" class="input" onchange="onDateOrMonthChange()" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">شهر المصروفات</label>
-          <input type="month" id="paymentMonth" onchange="onDateOrMonthChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+          <label class="field-label">شهر المصروفات</label>
+          <input type="month" id="paymentMonth" class="input" onchange="onDateOrMonthChange()" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">بحث سريع بالاسم (الكل)</label>
-          <div class="relative">
-            <input type="text" id="searchInput" oninput="renderAll()" placeholder="ابحث عن طالب..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pr-9 pl-8 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
-            <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+          <label class="field-label">بحث سريع بالاسم (الكل)</label>
+          <div class="search-wrap">
+            <input type="text" id="searchInput" class="input" oninput="renderAll()" placeholder="ابحث عن طالب..." />
+            <span class="search-icon">🔍</span>
+            <button id="clearSearchBtn" class="clear-btn hidden" onclick="clearSearch()">✕</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Grade Tabs -->
-    <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-      <button onclick="selectGrade('g1')" id="tab-g1" class="grade-tab flex-1 min-w-[110px] py-2.5 px-3 rounded-2xl text-sm font-bold transition shadow-sm border"></button>
-      <button onclick="selectGrade('g2')" id="tab-g2" class="grade-tab flex-1 min-w-[110px] py-2.5 px-3 rounded-2xl text-sm font-bold transition shadow-sm border"></button>
-      <button onclick="selectGrade('g3')" id="tab-g3" class="grade-tab flex-1 min-w-[110px] py-2.5 px-3 rounded-2xl text-sm font-bold transition shadow-sm border"></button>
+    <section class="grades-bar">
+      <button onclick="selectGrade('g1')" id="tab-g1" class="grade-tab"></button>
+      <button onclick="selectGrade('g2')" id="tab-g2" class="grade-tab"></button>
+      <button onclick="selectGrade('g3')" id="tab-g3" class="grade-tab"></button>
     </section>
 
-    <!-- Groups Bar for Selected Grade -->
-    <section class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
-          <span>مجموعات</span>
-          <span id="currentGradeTitle" class="text-brand-700"></span>
-        </h2>
-        <button onclick="openGroupModal()" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span>مجموعة جديدة</span>
-        </button>
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">مجموعات <span id="currentGradeTitle" style="color:var(--brand-dark);"></span></h2>
+        <button class="btn btn-primary" onclick="openGroupModal()">+ مجموعة جديدة</button>
       </div>
-
-      <div id="groupsList" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Populated by JS -->
-      </div>
+      <div id="groupsList" class="groups-list"></div>
     </section>
 
-    <!-- Active Group Actions & Students List -->
-    <section id="studentsSection" class="space-y-3">
-      <!-- Group Info & Quick Actions Bar -->
-      <div id="activeGroupBar" class="hidden bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+    <section class="modal-stack">
+      <div id="activeGroupBar" class="card hidden">
+        <div class="group-meta-row">
           <div>
-            <div class="flex items-center gap-2">
-              <h3 id="activeGroupName" class="text-base font-extrabold text-slate-900"></h3>
-              <span id="activeGroupFeeBadge" class="text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full"></span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 id="activeGroupName" class="student-name" style="font-size:16px;"></h3>
+              <span id="activeGroupFeeBadge" class="badge"></span>
             </div>
-            <p id="activeGroupSummary" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+            <p id="activeGroupSummary" class="stat-label" style="margin-top:4px;"></p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="openEditActiveGroup()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="تعديل المجموعة">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-            </button>
-            <button onclick="openDeleteActiveGroup()" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="حذف المجموعة">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-light" onclick="openEditActiveGroup()">تعديل</button>
+            <button class="btn btn-rose" onclick="openDeleteActiveGroup()">حذف</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <!-- Filters -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            <button onclick="setFilter('all')" id="filter-all" class="filter-btn text-xs font-bold px-3 py-1.5 rounded-xl border transition whitespace-nowrap">الكل</button>
-            <button onclick="setFilter('unpaid')" id="filter-unpaid" class="filter-btn text-xs font-bold px-3 py-1.5 rounded-xl border transition whitespace-nowrap">لم يدفعوا</button>
-            <button onclick="setFilter('absent')" id="filter-absent" class="filter-btn text-xs font-bold px-3 py-1.5 rounded-xl border transition whitespace-nowrap">غائبون اليوم</button>
-            <button onclick="setFilter('present')" id="filter-present" class="filter-btn text-xs font-bold px-3 py-1.5 rounded-xl border transition whitespace-nowrap">حاضرون اليوم</button>
+        <div class="toolbar-row">
+          <div class="filters-row">
+            <button onclick="setFilter('all')" id="filter-all" class="filter-btn">الكل</button>
+            <button onclick="setFilter('unpaid')" id="filter-unpaid" class="filter-btn">لم يدفعوا</button>
+            <button onclick="setFilter('absent')" id="filter-absent" class="filter-btn">غائبون اليوم</button>
+            <button onclick="setFilter('present')" id="filter-present" class="filter-btn">حاضرون اليوم</button>
           </div>
-
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <button onclick="markAllPresent()" class="flex-1 sm:flex-none text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl transition active:scale-95">
-              ✓ تحديد الكل حاضر
-            </button>
-            <button onclick="openStudentModal()" class="flex-1 sm:flex-none text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
-              + إضافة طالب
-            </button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-emerald" onclick="markAllPresent()">✓ تحديد الكل حاضر</button>
+            <button class="btn btn-dark" onclick="openStudentModal()">+ إضافة طالب</button>
           </div>
         </div>
       </div>
 
-      <!-- Search Banner when searching globally -->
-      <div id="globalSearchBanner" class="hidden bg-brand-50 border border-brand-200 rounded-2xl px-4 py-2.5 flex items-center justify-between">
-        <p class="text-xs sm:text-sm font-bold text-brand-800">نتائج البحث في جميع الصفوف والمجموعات</p>
-        <button onclick="clearSearch()" class="text-xs font-bold text-brand-700 underline">إلغاء البحث</button>
+      <div id="globalSearchBanner" class="search-banner hidden">
+        <span>نتائج البحث في جميع الصفوف والمجموعات</span>
+        <button class="clear-btn" style="position:static;text-decoration:underline;" onclick="clearSearch()">إلغاء البحث</button>
       </div>
 
-      <!-- Students Cards Container -->
-      <div id="studentsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- Populated by JS -->
-      </div>
+      <div id="studentsList" class="students-grid"></div>
     </section>
-
   </main>
 
-  <!-- Floating Add Student Button on Mobile -->
-  <button id="fabAddStudent" onclick="openStudentModal()" class="sm:hidden fixed bottom-5 left-5 z-20 w-14 h-14 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white shadow-lg flex items-center justify-center transition active:scale-95">
-    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-  </button>
+  <button id="fabAddStudent" class="fab" onclick="openStudentModal()">+</button>
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl transition-all"></div>
-
-  <!-- MODALS -->
-
-  <!-- 1. Add/Edit Group Modal -->
-  <div id="groupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl fade-in">
-      <h3 id="groupModalTitle" class="text-lg font-extrabold text-slate-900 mb-4">إضافة مجموعة جديدة</h3>
-      <form onsubmit="saveGroup(event)" class="space-y-3.5">
+  <!-- Group Modal -->
+  <div id="groupModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="groupModalTitle" class="modal-title" style="margin-bottom:12px;">إضافة مجموعة جديدة</h3>
+      <form onsubmit="saveGroup(event)" class="modal-stack">
         <input type="hidden" id="groupIdInput" />
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">اسم المجموعة / الموعد</label>
-          <input type="text" id="groupNameInput" required placeholder="مثال: السبت والثلاثاء 4 م" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label class="field-label">اسم المجموعة / الموعد</label>
+          <input type="text" id="groupNameInput" class="input" required placeholder="مثال: السبت والثلاثاء 4 م" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">الاشتراك الشهري الافتراضي (جنيه)</label>
-          <input type="number" id="groupFeeInput" min="0" step="1" required placeholder="مثال: 150" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label class="field-label">الاشتراك الشهري الافتراضي (جنيه)</label>
+          <input type="number" id="groupFeeInput" class="input" min="0" step="1" required placeholder="مثال: 150" />
         </div>
-        <div class="flex items-center gap-2 pt-2">
-          <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl text-sm transition">حفظ المجموعة</button>
-          <button type="button" onclick="closeModal('groupModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ المجموعة</button>
+          <button type="button" class="btn btn-light" onclick="closeModal('groupModal')">إلغاء</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 2. Add/Edit Student Modal -->
-  <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl fade-in">
-      <h3 id="studentModalTitle" class="text-lg font-extrabold text-slate-900 mb-4">إضافة طالب جديد</h3>
-      <form onsubmit="saveStudent(event)" class="space-y-3.5">
+  <!-- Student Modal -->
+  <div id="studentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="studentModalTitle" class="modal-title" style="margin-bottom:12px;">إضافة طالب جديد</h3>
+      <form onsubmit="saveStudent(event)" class="modal-stack">
         <input type="hidden" id="studentIdInput" />
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الطالب</label>
-          <input type="text" id="studentNameInput" required placeholder="مثال: أحمد محمد علي" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label class="field-label">اسم الطالب</label>
+          <input type="text" id="studentNameInput" class="input" required placeholder="مثال: أحمد محمد علي" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">رقم هاتف ولي الأمر (اختياري)</label>
-          <input type="tel" id="studentPhoneInput" placeholder="01xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" dir="ltr" />
+          <label class="field-label">رقم هاتف ولي الأمر (اختياري)</label>
+          <input type="tel" id="studentPhoneInput" class="input" dir="ltr" placeholder="01xxxxxxxxx" />
         </div>
-        <div class="flex items-center gap-2 pt-2">
-          <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl text-sm transition">حفظ الطالب</button>
-          <button type="button" onclick="closeModal('studentModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ الطالب</button>
+          <button type="button" class="btn btn-light" onclick="closeModal('studentModal')">إلغاء</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 3. Student Details / Payment Modal -->
-  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl fade-in max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex items-start justify-between gap-2">
+  <!-- Details Modal -->
+  <div id="detailsModal" class="modal-backdrop">
+    <div class="modal-card modal-stack">
+      <div class="modal-head" style="margin-bottom:0;">
         <div>
-          <h3 id="detailStudentName" class="text-lg font-extrabold text-slate-900"></h3>
-          <p id="detailStudentMeta" class="text-xs font-semibold text-slate-500"></p>
+          <h3 id="detailStudentName" class="modal-title"></h3>
+          <p id="detailStudentMeta" class="stat-label"></p>
         </div>
-        <button onclick="closeModal('detailsModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-800">✕</button>
+        <button class="btn btn-light" onclick="closeModal('detailsModal')">✕</button>
       </div>
 
-      <!-- Payment edit for selected month -->
-      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
-        <p class="text-xs font-extrabold text-slate-700">تفاصيل دفع شهر <span id="detailMonthLabel" class="text-brand-700"></span></p>
-        <div class="grid grid-cols-2 gap-2">
+      <div class="card" style="background:#f8fafc;">
+        <p class="field-label">تفاصيل دفع شهر <span id="detailMonthLabel" style="color:var(--brand-dark);"></span></p>
+        <div class="modal-row-2" style="margin-bottom:8px;">
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 mb-1">المبلغ المدفوع</label>
-            <input type="number" id="detailPayAmount" min="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <label class="field-label">المبلغ المدفوع</label>
+            <input type="number" id="detailPayAmount" class="input" min="0" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 mb-1">الحالة</label>
-            <select id="detailPayStatus" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <label class="field-label">الحالة</label>
+            <select id="detailPayStatus" class="select">
               <option value="paid">دفع</option>
               <option value="unpaid">لم يدفع</option>
             </select>
           </div>
         </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">ملاحظة (اختياري)</label>
-          <input type="text" id="detailPayNote" placeholder="مثال: باقي 50 جنيه..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <div style="margin-bottom:8px;">
+          <label class="field-label">ملاحظة (اختياري)</label>
+          <input type="text" id="detailPayNote" class="input" placeholder="مثال: باقي 50 جنيه..." />
         </div>
-        <button onclick="savePaymentDetails()" class="w-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold py-2.5 rounded-xl transition">حفظ تفاصيل الدفع</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="savePaymentDetails()">حفظ تفاصيل الدفع</button>
       </div>
 
-      <!-- Attendance summary -->
-      <div class="space-y-2">
-        <p class="text-xs font-extrabold text-slate-700">سجل الحضور والغياب</p>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
-            <p class="text-[11px] font-bold text-emerald-700">مرات الحضور</p>
-            <p id="detailPresentCount" class="text-xl font-extrabold text-emerald-600">0</p>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
-            <p class="text-[11px] font-bold text-rose-700">مرات الغياب</p>
-            <p id="detailAbsentCount" class="text-xl font-extrabold text-rose-600">0</p>
-          </div>
+      <div class="modal-row-2">
+        <div class="card" style="background:#ecfdf5;border-color:#a7f3d0;text-align:center;">
+          <p class="stat-label" style="color:#047857;">مرات الحضور</p>
+          <p id="detailPresentCount" class="stat-value" style="color:#059669;">0</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-          <p class="text-[11px] font-bold text-slate-500 mb-1.5">تواريخ الغياب المسجلة:</p>
-          <div id="detailAbsentDates" class="flex flex-wrap gap-1.5 text-xs font-bold text-rose-600"></div>
+        <div class="card" style="background:#fff1f2;border-color:#fecdd3;text-align:center;">
+          <p class="stat-label" style="color:#be123c;">مرات الغياب</p>
+          <p id="detailAbsentCount" class="stat-value" style="color:#e11d48;">0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-        <button onclick="editStudentFromDetails()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">تعديل بيانات الطالب</button>
-        <button onclick="deleteStudentFromDetails()" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold py-2.5 rounded-xl transition">حذف الطالب</button>
+      <div class="card" style="background:#f8fafc;">
+        <p class="field-label">تواريخ الغياب المسجلة:</p>
+        <div id="detailAbsentDates" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="editStudentFromDetails()">تعديل بيانات الطالب</button>
+        <button class="btn btn-rose" onclick="deleteStudentFromDetails()">حذف الطالب</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Confirm Modal -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl fade-in space-y-4 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-      </div>
-      <div>
-        <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900">تأكيد الحذف</h3>
-        <p id="confirmMessage" class="text-xs font-semibold text-slate-500 mt-1"></p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="confirmYesBtn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm transition">نعم، متأكد</button>
-        <button onclick="closeModal('confirmModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:360px;text-align:center;">
+      <h3 id="confirmTitle" class="modal-title">تأكيد الحذف</h3>
+      <p id="confirmMessage" class="stat-label" style="margin:8px 0 14px;"></p>
+      <div class="modal-actions">
+        <button id="confirmYesBtn" class="btn btn-rose-solid">نعم، متأكد</button>
+        <button class="btn btn-light" onclick="closeModal('confirmModal')">إلغاء</button>
       </div>
     </div>
   </div>
 
-  <!-- 5. Backup & Export Modal -->
-  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl fade-in space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">النسخ الاحتياطي والتقارير</h3>
-        <button onclick="closeModal('backupModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500">✕</button>
+  <!-- Backup Modal -->
+  <div id="backupModal" class="modal-backdrop">
+    <div class="modal-card modal-stack">
+      <div class="modal-head" style="margin-bottom:0;">
+        <h3 class="modal-title">النسخ الاحتياطي والتقارير</h3>
+        <button class="btn btn-light" onclick="closeModal('backupModal')">✕</button>
       </div>
-      <p class="text-xs font-semibold text-slate-500 leading-relaxed">
-        بياناتك تُحفظ تلقائياً على جهازك. يُنصح بتصدير نسخة احتياطية (JSON) بين فترة وأخرى لحمايتها أو نقلها لهاتف آخر.
+      <p class="stat-label" style="line-height:1.6;">
+        بياناتك تُحفظ محلياً على جهازك. يُنصح بتصدير نسخة احتياطية (JSON) في مجلد Download بانتظام.
       </p>
-      <div class="space-y-2.5">
-        <button onclick="exportJSON()" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-2xl text-sm transition">
-          <span>تحميل نسخة احتياطية (JSON)</span>
-        </button>
-        <label class="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-2xl text-sm transition cursor-pointer">
-          <span>استيراد نسخة احتياطية (JSON)</span>
-          <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
-        </label>
-        <button onclick="exportCSV()" class="w-full flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold py-3 rounded-2xl text-sm transition">
-          <span>تصدير تقرير إكسل (CSV)</span>
-        </button>
-      </div>
+      <button class="btn btn-primary" style="padding:12px;" onclick="exportJSON()">تحميل نسخة احتياطية (JSON)</button>
+      <label class="btn btn-light" style="padding:12px;">
+        <span>استيراد نسخة احتياطية (JSON)</span>
+        <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+      </label>
+      <button class="btn btn-emerald" style="padding:12px;" onclick="exportCSV()">تصدير تقرير إكسل (CSV)</button>
     </div>
   </div>
 
-  <!-- 6. Install PWA Modal -->
-  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl fade-in space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">تثبيت التطبيق على هاتفك</h3>
-        <button onclick="closeModal('installModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-500">✕</button>
+  <!-- Install Modal -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal-card modal-stack">
+      <div class="modal-head" style="margin-bottom:0;">
+        <h3 class="modal-title">عن التطبيق</h3>
+        <button class="btn btn-light" onclick="closeModal('installModal')">✕</button>
       </div>
-      <div class="space-y-3 text-xs font-semibold text-slate-600 leading-relaxed">
-        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
-          <p class="font-extrabold text-slate-800 mb-1">على هواتف أندرويد (Chrome):</p>
-          <p>اضغط على زر القائمة (الثلاث نقاط ⋮) أعلى المتصفح، ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.</p>
-        </div>
-        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
-          <p class="font-extrabold text-slate-800 mb-1">على هواتف آيفون (Safari):</p>
-          <p>اضغط على زر المشاركة (مربع يخرج منه سهم)، ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
-        </div>
-        <p class="text-[11px] text-slate-500">بعد التثبيت سيظهر كأيقونة مستقلة ويعمل بسرعة وسلاسة بملء الشاشة.</p>
-      </div>
-      <button onclick="closeModal('installModal')" class="w-full bg-brand-600 text-white font-bold py-2.5 rounded-xl text-sm">فهمت</button>
+      <p class="stat-label" style="line-height:1.7;">
+        التطبيق يعمل بالكامل بدون إنترنت داخل جهازك. لحفظ نسخة احتياطية أو نقل البيانات لهاتف آخر، استخدم زر <strong>البيانات</strong> ثم اختر التصدير أو الاستيراد.
+      </p>
+      <button class="btn btn-primary" onclick="closeModal('installModal')">فهمت</button>
     </div>
   </div>
 
@@ -445,16 +577,9 @@
       const tzOffset = d.getTimezoneOffset() * 60000;
       return new Date(d - tzOffset).toISOString().slice(0, 10);
     }
+    function getCurrentMonthISO() { return getTodayISO().slice(0, 7); }
+    function generateId(prefix = 'id') { return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; }
 
-    function getCurrentMonthISO() {
-      return getTodayISO().slice(0, 7);
-    }
-
-    function generateId(prefix = 'id') {
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
-    // Default initial seed data so the app looks immediately usable
     function getDefaultData() {
       return {
         groups: [
@@ -463,32 +588,7 @@
           { id: 'grp_3', gradeId: 'g2', name: 'السبت والثلاثاء 6 م', monthlyFee: 160 },
           { id: 'grp_4', gradeId: 'g3', name: 'الاثنين والخميس 5 م', monthlyFee: 180 }
         ],
-        students: [
-          {
-            id: 'stu_1',
-            groupId: 'grp_1',
-            name: 'أحمد محمد علي',
-            phone: '01012345678',
-            attendance: {},
-            payments: {}
-          },
-          {
-            id: 'stu_2',
-            groupId: 'grp_1',
-            name: 'يوسف خالد حسن',
-            phone: '01123456789',
-            attendance: {},
-            payments: {}
-          },
-          {
-            id: 'stu_3',
-            groupId: 'grp_3',
-            name: 'مريم طارق محمود',
-            phone: '01234567890',
-            attendance: {},
-            payments: {}
-          }
-        ]
+        students: []
       };
     }
 
@@ -504,19 +604,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultData();
         const parsed = JSON.parse(raw);
-        if (!parsed.groups || !parsed.students) return getDefaultData();
+        if (!Array.isArray(parsed.groups) || !Array.isArray(parsed.students)) return getDefaultData();
         return parsed;
-      } catch (e) {
-        return getDefaultData();
-      }
+      } catch (e) { return getDefaultData(); }
     }
 
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('حدث خطأ أثناء حفظ البيانات');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { showToast('حدث خطأ أثناء حفظ البيانات'); }
     }
 
     function showToast(msg) {
@@ -524,22 +619,12 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 2400);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function getSelectedDate() {
-      return document.getElementById('attendanceDate').value || getTodayISO();
-    }
-
-    function getSelectedMonth() {
-      return document.getElementById('paymentMonth').value || getCurrentMonthISO();
-    }
-
-    function getSearchQuery() {
-      return (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    }
+    function getSelectedDate() { return document.getElementById('attendanceDate').value || getTodayISO(); }
+    function getSelectedMonth() { return document.getElementById('paymentMonth').value || getCurrentMonthISO(); }
+    function getSearchQuery() { return (document.getElementById('searchInput').value || '').trim().toLowerCase(); }
 
     function ensureValidActiveGroup() {
       const gradeGroups = state.groups.filter(g => g.gradeId === activeGradeId);
@@ -548,33 +633,12 @@
       }
     }
 
-    function selectGrade(gradeId) {
-      activeGradeId = gradeId;
-      activeGroupId = null;
-      ensureValidActiveGroup();
-      renderAll();
-    }
+    function selectGrade(gradeId) { activeGradeId = gradeId; activeGroupId = null; ensureValidActiveGroup(); renderAll(); }
+    function selectGroup(groupId) { activeGroupId = groupId; renderAll(); }
+    function setFilter(filter) { activeFilter = filter; renderAll(); }
+    function onDateOrMonthChange() { renderAll(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; renderAll(); }
 
-    function selectGroup(groupId) {
-      activeGroupId = groupId;
-      renderAll();
-    }
-
-    function setFilter(filter) {
-      activeFilter = filter;
-      renderAll();
-    }
-
-    function onDateOrMonthChange() {
-      renderAll();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      renderAll();
-    }
-
-    // Core Rendering
     function renderAll() {
       ensureValidActiveGroup();
       renderStats();
@@ -591,22 +655,15 @@
     }
 
     function renderStats() {
-      const date = getSelectedDate();
-      const month = getSelectedMonth();
-      const total = state.students.length;
-      let present = 0;
-      let absent = 0;
-      let unpaid = 0;
-
+      const date = getSelectedDate(), month = getSelectedMonth();
+      let present = 0, absent = 0, unpaid = 0;
       for (const s of state.students) {
         const att = s.attendance?.[date];
         if (att === 'present') present++;
         if (att === 'absent') absent++;
-        const pay = s.payments?.[month];
-        if (!pay || !pay.paid) unpaid++;
+        if (!s.payments?.[month]?.paid) unpaid++;
       }
-
-      document.getElementById('statTotalStudents').textContent = total;
+      document.getElementById('statTotalStudents').textContent = state.students.length;
       document.getElementById('statPresentToday').textContent = present;
       document.getElementById('statAbsentToday').textContent = absent;
       document.getElementById('statUnpaidMonth').textContent = unpaid;
@@ -616,13 +673,8 @@
       for (const g of GRADES) {
         const btn = document.getElementById(`tab-${g.id}`);
         const count = state.groups.filter(gr => gr.gradeId === g.id).length;
-        const isActive = g.id === activeGradeId;
-        btn.innerHTML = `<span>${g.name}</span> <span class="text-[11px] opacity-80">(${count})</span>`;
-        btn.className = `grade-tab flex-1 min-w-[110px] py-2.5 px-3 rounded-2xl text-sm font-bold transition shadow-sm border ${
-          isActive
-            ? 'bg-brand-700 text-white border-brand-700'
-            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-        }`;
+        btn.innerHTML = `${g.name} <span style="font-size:11px;opacity:.8;">(${count})</span>`;
+        btn.className = `grade-tab ${g.id === activeGradeId ? 'active' : ''}`;
       }
       const currentGrade = GRADES.find(g => g.id === activeGradeId);
       document.getElementById('currentGradeTitle').textContent = currentGrade ? currentGrade.name : '';
@@ -631,54 +683,33 @@
     function renderGroupsList() {
       const container = document.getElementById('groupsList');
       const gradeGroups = state.groups.filter(g => g.gradeId === activeGradeId);
-
       if (gradeGroups.length === 0) {
-        container.innerHTML = `
-          <div class="w-full text-center py-4 text-xs font-bold text-slate-400">
-            لا توجد مجموعات في هذا الصف بعد. اضغط "مجموعة جديدة" لإضافة أول مجموعة.
-          </div>
-        `;
+        container.innerHTML = '<div class="empty-box" style="padding:16px;">لا توجد مجموعات في هذا الصف بعد.</div>';
         return;
       }
-
       container.innerHTML = gradeGroups.map(g => {
         const stuCount = state.students.filter(s => s.groupId === g.id).length;
-        const isActive = g.id === activeGroupId;
         return `
-          <button onclick="selectGroup('${g.id}')" class="shrink-0 px-3.5 py-2 rounded-xl border text-right transition ${
-            isActive
-              ? 'bg-brand-50 border-brand-500 text-brand-800 shadow-sm'
-              : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-          }">
-            <div class="text-xs sm:text-sm font-extrabold">${escapeHtml(g.name)}</div>
-            <div class="text-[11px] font-semibold opacity-75">${stuCount} طالب • ${g.monthlyFee} ج</div>
+          <button onclick="selectGroup('${g.id}')" class="group-chip ${g.id === activeGroupId ? 'active' : ''}">
+            <div class="group-chip-name">${escapeHtml(g.name)}</div>
+            <div class="group-chip-meta">${stuCount} طالب • ${g.monthlyFee} ج</div>
           </button>
         `;
       }).join('');
     }
 
     function renderStudentsSection() {
-      const q = getSearchQuery();
-      const date = getSelectedDate();
-      const month = getSelectedMonth();
+      const q = getSearchQuery(), date = getSelectedDate(), month = getSelectedMonth();
       const activeGroupBar = document.getElementById('activeGroupBar');
       const studentsContainer = document.getElementById('studentsList');
       const fab = document.getElementById('fabAddStudent');
 
-      // Update filter button styles
       ['all', 'unpaid', 'absent', 'present'].forEach(f => {
         const btn = document.getElementById(`filter-${f}`);
-        if (!btn) return;
-        const isActive = f === activeFilter;
-        btn.className = `filter-btn text-xs font-bold px-3 py-1.5 rounded-xl border transition whitespace-nowrap ${
-          isActive
-            ? 'bg-slate-900 text-white border-slate-900'
-            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-        }`;
+        if (btn) btn.className = `filter-btn ${f === activeFilter ? 'active' : ''}`;
       });
 
       let studentsToShow = [];
-
       if (q) {
         activeGroupBar.classList.add('hidden');
         studentsToShow = state.students.filter(s => s.name.toLowerCase().includes(q));
@@ -687,14 +718,9 @@
         if (!group) {
           activeGroupBar.classList.add('hidden');
           fab.classList.add('hidden');
-          studentsContainer.innerHTML = `
-            <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-              <p class="text-sm font-bold text-slate-500">أضف مجموعة أولاً لتتمكن من إضافة الطلاب وتسجيل الحضور.</p>
-            </div>
-          `;
+          studentsContainer.innerHTML = '<div class="empty-box">أضف مجموعة أولاً لتتمكن من إضافة الطلاب.</div>';
           return;
         }
-
         activeGroupBar.classList.remove('hidden');
         fab.classList.remove('hidden');
         document.getElementById('activeGroupName').textContent = group.name;
@@ -704,7 +730,6 @@
         const presentCount = groupStudents.filter(s => s.attendance?.[date] === 'present').length;
         const absentCount = groupStudents.filter(s => s.attendance?.[date] === 'absent').length;
         const unpaidCount = groupStudents.filter(s => !s.payments?.[month]?.paid).length;
-
         document.getElementById('activeGroupSummary').textContent =
           `${groupStudents.length} طالب • حاضر: ${presentCount} • غائب: ${absentCount} • لم يدفع: ${unpaidCount}`;
 
@@ -717,12 +742,7 @@
       }
 
       if (studentsToShow.length === 0) {
-        studentsContainer.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
-            <p class="text-sm font-bold text-slate-500">${q ? 'لا توجد نتائج مطابقة للبحث' : 'لا يوجد طلاب في هذه القائمة حالياً'}</p>
-            ${!q ? `<button onclick="openStudentModal()" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-4 py-2 rounded-xl">+ إضافة طالب جديد</button>` : ''}
-          </div>
-        `;
+        studentsContainer.innerHTML = `<div class="empty-box">${q ? 'لا توجد نتائج مطابقة' : 'لا يوجد طلاب في هذه القائمة'}</div>`;
         return;
       }
 
@@ -732,130 +752,79 @@
         const att = s.attendance?.[date];
         const payObj = s.payments?.[month];
         const isPaid = Boolean(payObj && payObj.paid);
-
-        const allAttValues = Object.values(s.attendance || {});
-        const totalPresent = allAttValues.filter(v => v === 'present').length;
-        const totalAbsent = allAttValues.filter(v => v === 'absent').length;
+        const vals = Object.values(s.attendance || {});
+        const totalPresent = vals.filter(v => v === 'present').length;
+        const totalAbsent = vals.filter(v => v === 'absent').length;
 
         return `
-          <article class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm hover:border-slate-300 transition space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">${escapeHtml(s.name)}</h4>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-slate-500 mt-0.5">
-                  ${q && group ? `<span class="text-brand-700 font-bold">${escapeHtml(grade?.name || '')} - ${escapeHtml(group.name)}</span>` : ''}
+          <article class="student-card">
+            <div class="student-top">
+              <div>
+                <h4 class="student-name">${escapeHtml(s.name)}</h4>
+                <div class="student-sub">
+                  ${q && group ? `<span style="color:var(--brand-dark);font-weight:700;">${escapeHtml(grade?.name || '')} - ${escapeHtml(group.name)}</span>` : ''}
                   ${s.phone ? `<span dir="ltr">${escapeHtml(s.phone)}</span>` : ''}
-                  <span class="text-emerald-600">ح:${totalPresent}</span>
-                  <span class="text-rose-600">غ:${totalAbsent}</span>
+                  <span style="color:#059669;font-weight:700;">ح:${totalPresent}</span>
+                  <span style="color:#e11d48;font-weight:700;">غ:${totalAbsent}</span>
                 </div>
               </div>
-              <button onclick="openDetailsModal('${s.id}')" class="shrink-0 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition" title="التفاصيل والسجل">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
-              </button>
+              <button class="btn btn-light" onclick="openDetailsModal('${s.id}')">السجل</button>
             </div>
-
-            <!-- Action Buttons -->
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="setAttendance('${s.id}', 'present')" class="py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
-                att === 'present'
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                  : 'bg-emerald-50/60 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-              }">حاضر</button>
-
-              <button onclick="setAttendance('${s.id}', 'absent')" class="py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
-                att === 'absent'
-                  ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-                  : 'bg-rose-50/60 text-rose-700 border-rose-200 hover:bg-rose-100'
-              }">غائب</button>
-
-              <button onclick="togglePayment('${s.id}')" class="py-2 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
-                isPaid
-                  ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                  : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
-              }">${isPaid ? 'دفع ✓' : 'لم يدفع'}</button>
+            <div class="actions-3">
+              <button onclick="setAttendance('${s.id}', 'present')" class="act-btn act-present ${att === 'present' ? 'active' : ''}">حاضر</button>
+              <button onclick="setAttendance('${s.id}', 'absent')" class="act-btn act-absent ${att === 'absent' ? 'active' : ''}">غائب</button>
+              <button onclick="togglePayment('${s.id}')" class="act-btn ${isPaid ? 'act-paid' : 'act-unpaid'}">${isPaid ? 'دفع ✓' : 'لم يدفع'}</button>
             </div>
-
-            ${payObj?.note ? `<p class="text-[11px] font-bold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">ملاحظة: ${escapeHtml(payObj.note)}</p>` : ''}
+            ${payObj?.note ? `<div class="note-box">ملاحظة: ${escapeHtml(payObj.note)}</div>` : ''}
           </article>
         `;
       }).join('');
     }
 
-    // Actions: Attendance & Payment
     function setAttendance(studentId, status) {
-      const date = getSelectedDate();
-      const s = state.students.find(x => x.id === studentId);
+      const date = getSelectedDate(), s = state.students.find(x => x.id === studentId);
       if (!s) return;
-      if (!s.attendance) s.attendance = {};
-      if (s.attendance[date] === status) {
-        delete s.attendance[date];
-      } else {
-        s.attendance[date] = status;
-      }
-      saveData();
-      renderAll();
+      s.attendance = s.attendance || {};
+      if (s.attendance[date] === status) delete s.attendance[date];
+      else s.attendance[date] = status;
+      saveData(); renderAll();
     }
 
     function markAllPresent() {
       const date = getSelectedDate();
-      const groupStudents = state.students.filter(s => s.groupId === activeGroupId);
-      if (groupStudents.length === 0) return;
-      groupStudents.forEach(s => {
-        if (!s.attendance) s.attendance = {};
-        s.attendance[date] = 'present';
-      });
-      saveData();
-      renderAll();
-      showToast('تم تحديد جميع طلاب المجموعة حاضرين');
+      const list = state.students.filter(s => s.groupId === activeGroupId);
+      if (!list.length) return;
+      list.forEach(s => { s.attendance = s.attendance || {}; s.attendance[date] = 'present'; });
+      saveData(); renderAll(); showToast('تم تحديد جميع طلاب المجموعة حاضرين');
     }
 
     function togglePayment(studentId) {
-      const month = getSelectedMonth();
-      const s = state.students.find(x => x.id === studentId);
+      const month = getSelectedMonth(), s = state.students.find(x => x.id === studentId);
       if (!s) return;
       const group = state.groups.find(g => g.id === s.groupId);
-      if (!s.payments) s.payments = {};
-      const current = s.payments[month];
-      if (current && current.paid) {
-        s.payments[month] = { paid: false, amount: 0, note: current.note || '' };
-        showToast('تم تغيير الحالة إلى: لم يدفع');
+      s.payments = s.payments || {};
+      const cur = s.payments[month];
+      if (cur && cur.paid) {
+        s.payments[month] = { paid: false, amount: 0, note: cur.note || '' };
+        showToast('تم التغيير إلى: لم يدفع');
       } else {
-        s.payments[month] = {
-          paid: true,
-          amount: current?.amount || group?.monthlyFee || 0,
-          note: current?.note || ''
-        };
-        showToast('تم تسجيل الدفع بنجاح ✓');
+        s.payments[month] = { paid: true, amount: cur?.amount || group?.monthlyFee || 0, note: cur?.note || '' };
+        showToast('تم تسجيل الدفع ✓');
       }
-      saveData();
-      renderAll();
+      saveData(); renderAll();
     }
 
-    // Modal Helpers
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function openConfirm(title, message, onYes) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
       confirmCallback = onYes;
-      document.getElementById('confirmYesBtn').onclick = () => {
-        if (confirmCallback) confirmCallback();
-        closeModal('confirmModal');
-      };
+      document.getElementById('confirmYesBtn').onclick = () => { if (confirmCallback) confirmCallback(); closeModal('confirmModal'); };
       openModal('confirmModal');
     }
 
-    // Group CRUD
     function openGroupModal(groupToEdit = null) {
       document.getElementById('groupModalTitle').textContent = groupToEdit ? 'تعديل المجموعة' : 'إضافة مجموعة جديدة';
       document.getElementById('groupIdInput').value = groupToEdit ? groupToEdit.id : '';
@@ -863,11 +832,7 @@
       document.getElementById('groupFeeInput').value = groupToEdit ? groupToEdit.monthlyFee : 150;
       openModal('groupModal');
     }
-
-    function openEditActiveGroup() {
-      const group = state.groups.find(g => g.id === activeGroupId);
-      if (group) openGroupModal(group);
-    }
+    function openEditActiveGroup() { const g = state.groups.find(x => x.id === activeGroupId); if (g) openGroupModal(g); }
 
     function saveGroup(e) {
       e.preventDefault();
@@ -875,54 +840,31 @@
       const name = document.getElementById('groupNameInput').value.trim();
       const monthlyFee = Number(document.getElementById('groupFeeInput').value) || 0;
       if (!name) return;
-
       if (id) {
         const g = state.groups.find(x => x.id === id);
-        if (g) {
-          g.name = name;
-          g.monthlyFee = monthlyFee;
-        }
+        if (g) { g.name = name; g.monthlyFee = monthlyFee; }
         showToast('تم تعديل المجموعة');
       } else {
-        const newGroup = {
-          id: generateId('grp'),
-          gradeId: activeGradeId,
-          name,
-          monthlyFee
-        };
-        state.groups.push(newGroup);
-        activeGroupId = newGroup.id;
-        showToast('تمت إضافة المجموعة بنجاح');
+        const ng = { id: generateId('grp'), gradeId: activeGradeId, name, monthlyFee };
+        state.groups.push(ng); activeGroupId = ng.id;
+        showToast('تمت إضافة المجموعة');
       }
-      saveData();
-      closeModal('groupModal');
-      renderAll();
+      saveData(); closeModal('groupModal'); renderAll();
     }
 
     function openDeleteActiveGroup() {
-      const group = state.groups.find(g => g.id === activeGroupId);
-      if (!group) return;
-      const count = state.students.filter(s => s.groupId === group.id).length;
-      openConfirm(
-        'حذف المجموعة؟',
-        `سيتم حذف "${group.name}" وجميع الطلاب بداخلها (${count} طالب).`,
-        () => {
-          state.students = state.students.filter(s => s.groupId !== group.id);
-          state.groups = state.groups.filter(g => g.id !== group.id);
-          activeGroupId = null;
-          saveData();
-          renderAll();
-          showToast('تم حذف المجموعة');
-        }
-      );
+      const g = state.groups.find(x => x.id === activeGroupId);
+      if (!g) return;
+      const count = state.students.filter(s => s.groupId === g.id).length;
+      openConfirm('حذف المجموعة؟', `سيتم حذف "${g.name}" وجميع طلابها (${count}).`, () => {
+        state.students = state.students.filter(s => s.groupId !== g.id);
+        state.groups = state.groups.filter(x => x.id !== g.id);
+        activeGroupId = null; saveData(); renderAll(); showToast('تم حذف المجموعة');
+      });
     }
 
-    // Student CRUD
     function openStudentModal(studentToEdit = null) {
-      if (!studentToEdit && !activeGroupId) {
-        showToast('أضف مجموعة أولاً');
-        return;
-      }
+      if (!studentToEdit && !activeGroupId) { showToast('أضف مجموعة أولاً'); return; }
       document.getElementById('studentModalTitle').textContent = studentToEdit ? 'تعديل بيانات الطالب' : 'إضافة طالب جديد';
       document.getElementById('studentIdInput').value = studentToEdit ? studentToEdit.id : '';
       document.getElementById('studentNameInput').value = studentToEdit ? studentToEdit.name : '';
@@ -936,31 +878,17 @@
       const name = document.getElementById('studentNameInput').value.trim();
       const phone = document.getElementById('studentPhoneInput').value.trim();
       if (!name) return;
-
       if (id) {
         const s = state.students.find(x => x.id === id);
-        if (s) {
-          s.name = name;
-          s.phone = phone;
-        }
+        if (s) { s.name = name; s.phone = phone; }
         showToast('تم تحديث بيانات الطالب');
       } else {
-        state.students.push({
-          id: generateId('stu'),
-          groupId: activeGroupId,
-          name,
-          phone,
-          attendance: {},
-          payments: {}
-        });
-        showToast('تمت إضافة الطالب بنجاح');
+        state.students.push({ id: generateId('stu'), groupId: activeGroupId, name, phone, attendance: {}, payments: {} });
+        showToast('تمت إضافة الطالب');
       }
-      saveData();
-      closeModal('studentModal');
-      renderAll();
+      saveData(); closeModal('studentModal'); renderAll();
     }
 
-    // Details Modal
     function openDetailsModal(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
@@ -968,7 +896,6 @@
       const group = state.groups.find(g => g.id === s.groupId);
       const month = getSelectedMonth();
       const pay = s.payments?.[month];
-
       document.getElementById('detailStudentName').textContent = s.name;
       document.getElementById('detailStudentMeta').textContent = `${group ? group.name : ''}${s.phone ? ' • ' + s.phone : ''}`;
       document.getElementById('detailMonthLabel').textContent = month;
@@ -979,19 +906,11 @@
       const entries = Object.entries(s.attendance || {});
       const presentCount = entries.filter(([, v]) => v === 'present').length;
       const absentDates = entries.filter(([, v]) => v === 'absent').map(([d]) => d).sort().reverse();
-
       document.getElementById('detailPresentCount').textContent = presentCount;
       document.getElementById('detailAbsentCount').textContent = absentDates.length;
-
-      const absentContainer = document.getElementById('detailAbsentDates');
-      if (absentDates.length === 0) {
-        absentContainer.innerHTML = '<span class="text-emerald-600 font-semibold">لا يوجد غياب مسجل</span>';
-      } else {
-        absentContainer.innerHTML = absentDates
-          .map(d => `<span class="bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg">${d}</span>`)
-          .join('');
-      }
-
+      document.getElementById('detailAbsentDates').innerHTML = absentDates.length
+        ? absentDates.map(d => `<span class="badge" style="background:#fff1f2;color:#e11d48;border-color:#fecdd3;">${d}</span>`).join('')
+        : '<span style="color:#059669;font-size:12px;font-weight:700;">لا يوجد غياب مسجل</span>';
       openModal('detailsModal');
     }
 
@@ -999,58 +918,54 @@
       const s = state.students.find(x => x.id === currentDetailStudentId);
       if (!s) return;
       const month = getSelectedMonth();
-      const paid = document.getElementById('detailPayStatus').value === 'paid';
-      const amount = Number(document.getElementById('detailPayAmount').value) || 0;
-      const note = document.getElementById('detailPayNote').value.trim();
-
-      if (!s.payments) s.payments = {};
-      s.payments[month] = { paid, amount, note };
-      saveData();
-      closeModal('detailsModal');
-      renderAll();
-      showToast('تم حفظ تفاصيل الدفع');
+      s.payments = s.payments || {};
+      s.payments[month] = {
+        paid: document.getElementById('detailPayStatus').value === 'paid',
+        amount: Number(document.getElementById('detailPayAmount').value) || 0,
+        note: document.getElementById('detailPayNote').value.trim()
+      };
+      saveData(); closeModal('detailsModal'); renderAll(); showToast('تم حفظ تفاصيل الدفع');
     }
 
-    function editStudentFromDetails() {
-      const s = state.students.find(x => x.id === currentDetailStudentId);
-      closeModal('detailsModal');
-      if (s) openStudentModal(s);
-    }
-
+    function editStudentFromDetails() { const s = state.students.find(x => x.id === currentDetailStudentId); closeModal('detailsModal'); if (s) openStudentModal(s); }
     function deleteStudentFromDetails() {
       const s = state.students.find(x => x.id === currentDetailStudentId);
       if (!s) return;
       closeModal('detailsModal');
-      openConfirm(
-        'حذف الطالب؟',
-        `سيتم حذف "${s.name}" وسجله بالكامل.`,
-        () => {
-          state.students = state.students.filter(x => x.id !== s.id);
-          saveData();
-          renderAll();
-          showToast('تم حذف الطالب');
-        }
-      );
+      openConfirm('حذف الطالب؟', `سيتم حذف "${s.name}" وسجله بالكامل.`, () => {
+        state.students = state.students.filter(x => x.id !== s.id);
+        saveData(); renderAll(); showToast('تم حذف الطالب');
+      });
     }
 
-    // Backup & Export
-    function openBackupModal() {
-      openModal('backupModal');
-    }
+    function openBackupModal() { openModal('backupModal'); }
+    function openInstallModal() { openModal('installModal'); }
 
-    function openInstallModal() {
-      openModal('installModal');
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    function saveFileViaBridgeOrBrowser(fileName, content, mimeType) {
+      if (window.AndroidBackup && typeof window.AndroidBackup.saveFile === 'function') {
+        window.AndroidBackup.saveFile(fileName, content);
+        return;
+      }
+      if (window.AndroidBackup && typeof window.AndroidBackup.saveBackup === 'function') {
+        window.AndroidBackup.saveBackup(content);
+        return;
+      }
+      const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `نسخة_مجموعات_الإعدادية_${getTodayISO()}.json`;
+      a.download = fileName;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('تم تحميل النسخة الاحتياطية');
+      showToast('تم تحميل الملف');
+    }
+
+    function exportJSON() {
+      saveFileViaBridgeOrBrowser(
+        `taha-groups-backup-${getTodayISO()}.json`,
+        JSON.stringify(state, null, 2),
+        'application/json'
+      );
     }
 
     function importJSON(event) {
@@ -1061,26 +976,19 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!Array.isArray(parsed.groups) || !Array.isArray(parsed.students)) {
-            showToast('ملف غير صالح');
-            return;
+            showToast('ملف غير صالح'); return;
           }
           state = parsed;
-          saveData();
-          activeGroupId = null;
-          closeModal('backupModal');
-          renderAll();
+          saveData(); activeGroupId = null; closeModal('backupModal'); renderAll();
           showToast('تم استيراد البيانات بنجاح');
-        } catch (err) {
-          showToast('تعذر قراءة الملف');
-        }
+        } catch (err) { showToast('تعذر قراءة الملف'); }
       };
       reader.readAsText(file);
       event.target.value = '';
     }
 
     function exportCSV() {
-      const date = getSelectedDate();
-      const month = getSelectedMonth();
+      const date = getSelectedDate(), month = getSelectedMonth();
       const headers = ['الصف', 'المجموعة', 'اسم الطالب', 'الهاتف', `حالة ${date}`, `دفع ${month}`, 'المبلغ المدفوع', 'ملاحظة'];
       const rows = state.students.map(s => {
         const g = state.groups.find(x => x.id === s.groupId);
@@ -1088,36 +996,21 @@
         const att = s.attendance?.[date] === 'present' ? 'حاضر' : s.attendance?.[date] === 'absent' ? 'غائب' : 'غير مسجل';
         const pay = s.payments?.[month];
         return [
-          gr?.name || '',
-          g?.name || '',
-          s.name,
-          s.phone || '',
-          att,
-          pay?.paid ? 'دفع' : 'لم يدفع',
-          pay?.amount || 0,
-          pay?.note || ''
+          gr?.name || '', g?.name || '', s.name, s.phone || '',
+          att, pay?.paid ? 'دفع' : 'لم يدفع', pay?.amount || 0, pay?.note || ''
         ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
       });
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `تقرير_المجموعات_${date}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير ملف CSV');
+      saveFileViaBridgeOrBrowser(
+        `taha-groups-report-${date}.csv`,
+        '\uFEFF' + [headers.join(','), ...rows].join('\n'),
+        'text/csv;charset=utf-8;'
+      );
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('attendanceDate').value = getTodayISO();
       document.getElementById('paymentMonth').value = getCurrentMonthISO();
